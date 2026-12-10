@@ -24,6 +24,30 @@
           "value": "该猜想说明，当 $2^n+n!$ 和 $3^n+n!$ 都能被 $n+1$ 整除时，可以判定 $n+1$ 为素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at n=1. Its first three values are 1, so none equals n+1. At the excluded n=0 the gcd is 1 and the successor 1 fails primality.",
+        "correspondence": {
+          "conclusion": "The successor n+1 is prime whenever the stated gcd equality holds, expressed in Lean as (n + 1).Prime.",
+          "correspondence": "The universally quantified natural n and hypotheses 0 < n and gcd equality in Target.lean give exactly the index, antecedent, and consequent described by the frozen manuscript.",
+          "definitions": "The sequence takes the gcd of 2^n+n!, 3^n+n!, and n+1. Lean uses Nat.gcd twice and Nat.factorial for the same natural-valued expression.",
+          "hypotheses": "The first OFFSET component sets n at 1 and above. For each such n the implication assumes that this three-argument gcd equals n+1.",
+          "reviewer": "site-review-kUbZyvdcEPuNQr29mTYb958hzIVtp3-aqjc2dhzx2hw",
+          "scope": "The target covers the full converse on positive indices. The preceding forward observation, individual divisibility claims, and comparison to A090585 have their own source coordinates.",
+          "source_statement": "OEIS A308090 COMMENTS, the sentence beginning “Conjecture: Conversely”, asks whether the gcd equality implies primality of n+1. The NAME and OFFSET sections supply the sequence and its index domain."
+        },
+        "dependencies": "The target imports Mathlib.Data.Nat.Prime.Factorial and uses ordinary natural arithmetic, gcd, factorial, and primality. The fixed TrureTuring theorem is the referenced solution.",
+        "domains": "The first component of OFFSET 1,4 is the starting index. Lean models the positive integers here as n : ℕ with 0 < n. The factorial, powers, gcd, equality and primality all concern natural numbers.",
+        "evidence": {
+          "audit_sha256": "427ed36114dc1cb7b6efffd1d94479c2149e9cfcd72fa5485ef37eee08046009",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a4541be77dd6cfc466baed7056500eb1eadc15fc46a248945a5f9ebf6be001c"
+        },
+        "nonvacuity": "The source EXAMPLE gives n=4 with gcd(40,105,5)=5. This positive index satisfies the equality hypothesis and the consequent is prime 5.",
+        "preparer": "site-publication-78be1587373d4074578165cf23a9e5b60cac681c",
+        "reviewer": "site-review-kUbZyvdcEPuNQr29mTYb958hzIVtp3-aqjc2dhzx2hw",
+        "source_sha256": "4f16ba8599c7753d4ff8ee06d067df00969b85ae8197f11e090600eb699cc601",
+        "target_digest": "962a33c1dae1391d51804e6c50b58e9c9b805415b662e3120056c366c928433f"
+      },
       "source": {
         "authors": [
           "Pedro Caceres"
@@ -34,7 +58,7 @@
         "revision": "78be1587373d4074578165cf23a9e5b60cac681c",
         "sha256": "4f16ba8599c7753d4ff8ee06d067df00969b85ae8197f11e090600eb699cc601"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "962a33c1dae1391d51804e6c50b58e9c9b805415b662e3120056c366c928433f"
     }
   }
