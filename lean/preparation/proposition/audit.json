@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain starts at 1. At n=0, which lies outside the domain, the gcd equals 1 and 1 fails the prime predicate.",
+      "clause": "positive-index",
+      "conclusion": "Under the domain guard and gcd equality, the target asserts primality of the successor n+1 for that very index.",
+      "definitions": "The first component of OEIS OFFSET 1,4 is the initial sequence index. For a natural number the tests n≥1 and 0<n are equivalent.",
+      "dependencies": "The comparison uses the natural number order and the first component of the OEIS offset. The target encodes positivity explicitly.",
+      "hypotheses": "The positivity guard appears before the gcd equality in Lean. Both conditions apply to the same n throughout the implication.",
+      "nonvacuity": "The positive index n=4 lies in the indexed domain and has a(4)=5, so the equality hypothesis is satisfiable there.",
+      "quantifiers": "The frozen manuscript says “for every such” index and the assumption fixes a lower bound. Lean quantifies universally over naturals with 0 < n.",
+      "scope_and_credit": "The starting index comes from the original OEIS sequence metadata. Its AUTHOR field credits Pedro Caceres, and the entry date is 11 May 2019.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the expression is gcd(3,4,2)=1. At n=2 and n=3 the listed values are also 1, so the antecedent fails at all three small indices.",
+      "clause": "gcd-definition",
+      "conclusion": "This definition supplies a(n) in the antecedent. The prime predicate in the consequent is applied to the third gcd argument n+1.",
+      "definitions": "The nested Nat.gcd takes the gcd of 2^n+n! and 3^n+n! first, then takes its gcd with n+1. This gives the ternary gcd in NAME by associativity.",
+      "dependencies": "The target uses Nat.gcd and Nat.factorial with natural addition and exponentiation. The fixed upstream definition a expands to the identical nested expression.",
+      "hypotheses": "The gcd is evaluated for positive n. The theorem then assumes this value equals n+1 before asserting any primality.",
+      "nonvacuity": "The source example at n=4 evaluates the identical expression to gcd(40,105,5)=5, which equals n+1.",
+      "quantifiers": "The definition applies to each positive natural index, with the exponent, factorial and final gcd input all using the same n.",
+      "scope_and_credit": "The three-argument gcd is verbatim in NAME of A308090. The OEIS AUTHOR line names Pedro Caceres for the entry carrying this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three source values are 1, so the converse also holds there by failure of equality. The forward observation at n>3 has a different premise.",
+      "clause": "converse-primality",
+      "conclusion": "The implication proceeds from the gcd equality to primality of the successor, using Nat.Prime on n+1. This is the direction of the words following “Conversely”.",
+      "definitions": "The manuscript abbreviation a(n) expands to the original gcd of both factorial-shifted powers and n+1, exactly as it does in the Lean equality.",
+      "dependencies": "The target proposition depends on Mathlib natural arithmetic. The fixed upstream theorem has the two matching hypotheses and proves the identical prime predicate.",
+      "hypotheses": "Positive n and equality of the full gcd to n+1 are required together. That equality makes n+1 a divisor of both shifted powers.",
+      "nonvacuity": "At n=4 the two shifted powers are 40 and 105, their gcd with 5 is 5, and the consequent concerns prime 5.",
+      "quantifiers": "The unsigned conjecture sentence concerns the A308090 index. The frozen target quantifies all n≥1, including the first three values recorded by the sequence.",
+      "scope_and_credit": "The conjecture sentence is unsigned within the entry credited to Caceres. Wang’s signed November 2026 comment credits the full written classification to Wang and Dong, a separate result from the TrureTuring formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a4541be77dd6cfc466baed7056500eb1eadc15fc46a248945a5f9ebf6be001c",
+  "repository": "lean4human/L4H-20261210-101259-BCEA-caceres-a308090-gcd-factorial-power-prime-criterion",
+  "reviewer_operation": "site-review-kUbZyvdcEPuNQr29mTYb958hzIVtp3-aqjc2dhzx2hw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the definition from NAME, the positive index range from OFFSET, and the entire one-way conjecture in COMMENTS. Target.lean expresses those three pieces with a universal natural index, a positivity guard, the nested natural gcd equality, and primality of the same successor. The preceding observation concerns the other direction for n>3. The separate divisibility equivalences have explicit counterexamples in the signed November 2026 comment. The comparison with A090585 except at n=2 is confirmed in the source FORMULA. These coordinates account for the related assertions alongside the single conjecture. The 2019 date belongs to the OEIS entry, whose conjecture sentence is unsigned.",
+  "source_digest": "4f16ba8599c7753d4ff8ee06d067df00969b85ae8197f11e090600eb699cc601",
+  "target_id": "proposition"
+}

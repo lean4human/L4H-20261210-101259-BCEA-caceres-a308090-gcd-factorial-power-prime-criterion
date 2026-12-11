@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $n$ is a natural number with $n\\ge 1$, as specified by the first component of the OEIS offset.",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\gcd\\bigl(2^n+n!,\\,3^n+n!,\\,n+1\\bigr).$$",
+      "id": "gcd-definition",
+      "lean_fragment": "Nat.gcd (Nat.gcd (2 ^ n + n.factorial) (3 ^ n + n.factorial)) (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Caceres’s conjecture asserts that for every such $n$, if $a(n)=n+1$, then $n+1$ is prime.",
+      "id": "converse-primality",
+      "lean_fragment": "Nat.gcd (Nat.gcd (2 ^ n + n.factorial) (3 ^ n + n.factorial)) (n + 1) = n + 1 →\n    (n + 1).Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78be1587373d4074578165cf23a9e5b60cac681c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition states the full converse at every positive natural index. The fixed TrureTuring theorem proves that same implication using the same gcd definition.",
+      "credit": "OEIS A308090 credits Pedro Caceres as the entry author on 11 May 2019. The converse comment itself is unsigned. Qichao Wang’s signed comment of 17 November 2026 credits Qichao Wang and Daoyu Dong for the later exact classification.",
+      "motivation": "OEIS A308090 asks whether the largest possible value of its gcd detects primality of the successor at every positive index.",
+      "statement": "For each positive integer $n$, define\n\n$$a(n)=\\gcd\\bigl(2^n+n!,\\,3^n+n!,\\,n+1\\bigr).$$\n\nCaceres’s conjecture asserts that for every such $n$, if $a(n)=n+1$, then $n+1$ is prime.",
+      "title": "Caceres’s converse primality conjecture for the gcd in OEIS A308090"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题以相同的三元最大公因数表达全部正自然数指标上的逆向猜想。固定的 TrureTuring 声明给出同一蕴含的证明。",
+      "credit": "OEIS A308090 将条目署名给 Pedro Caceres，条目日期为 2019 年 5 月 11 日。逆向猜想句没有独立署名。Qichao Wang 在 2026 年 11 月 17 日的署名评论中将后续完整分类的证明归于他与 Daoyu Dong 的合著论文。",
+      "motivation": "OEIS A308090 问，在每个正整数指标处，最大公因数取到第三个参数时，是否就能判定该参数为素数。",
+      "statement": "对每个正整数 $n$，定义\n\n$$a(n)=\\gcd\\bigl(2^n+n!,\\,3^n+n!,\\,n+1\\bigr).$$\n\n卡塞雷斯猜想断言，对每个这样的 $n$，若 $a(n)=n+1$，则 $n+1$ 为素数。",
+      "title": "卡塞雷斯关于 OEIS A308090 最大公因数的逆向素性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101259-BCEA-caceres-a308090-gcd-factorial-power-prime-criterion",
+  "review_scope": {
+    "boundary_cases": "The source starts at n=1. Its first three values are 1, so none equals n+1. At the excluded n=0 the gcd is 1 and the successor 1 fails primality.",
+    "correspondence": {
+      "conclusion": "The successor n+1 is prime whenever the stated gcd equality holds, expressed in Lean as (n + 1).Prime.",
+      "correspondence": "The universally quantified natural n and hypotheses 0 < n and gcd equality in Target.lean give exactly the index, antecedent, and consequent described by the frozen manuscript.",
+      "definitions": "The sequence takes the gcd of 2^n+n!, 3^n+n!, and n+1. Lean uses Nat.gcd twice and Nat.factorial for the same natural-valued expression.",
+      "hypotheses": "The first OFFSET component sets n at 1 and above. For each such n the implication assumes that this three-argument gcd equals n+1.",
+      "reviewer": "site-review-kUbZyvdcEPuNQr29mTYb958hzIVtp3-aqjc2dhzx2hw",
+      "scope": "The target covers the full converse on positive indices. The preceding forward observation, individual divisibility claims, and comparison to A090585 have their own source coordinates.",
+      "source_statement": "OEIS A308090 COMMENTS, the sentence beginning “Conjecture: Conversely”, asks whether the gcd equality implies primality of n+1. The NAME and OFFSET sections supply the sequence and its index domain."
+    },
+    "dependencies": "The target imports Mathlib.Data.Nat.Prime.Factorial and uses ordinary natural arithmetic, gcd, factorial, and primality. The fixed TrureTuring theorem is the referenced solution.",
+    "domains": "The first component of OFFSET 1,4 is the starting index. Lean models the positive integers here as n : ℕ with 0 < n. The factorial, powers, gcd, equality and primality all concern natural numbers.",
+    "nonvacuity": "The source EXAMPLE gives n=4 with gcd(40,105,5)=5. This positive index satisfies the equality hypothesis and the consequent is prime 5.",
+    "preparer": "site-publication-78be1587373d4074578165cf23a9e5b60cac681c",
+    "reviewer": "site-review-kUbZyvdcEPuNQr29mTYb958hzIVtp3-aqjc2dhzx2hw",
+    "source_sha256": "4f16ba8599c7753d4ff8ee06d067df00969b85ae8197f11e090600eb699cc601",
+    "target_digest": "962a33c1dae1391d51804e6c50b58e9c9b805415b662e3120056c366c928433f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pedro Caceres"
+    ],
+    "locator": "OEIS A308090, COMMENTS (%C), the sentence beginning “Conjecture: Conversely”. NAME (%N) defines the gcd, OFFSET (%O) is 1,4, and AUTHOR (%A) credits Pedro Caceres and dates the entry to 11 May 2019.",
+    "path": "README.md",
+    "prior_credit": "Pedro Caceres is credited for the original OEIS entry. In the COMMENTS of 17 November 2026, Qichao Wang states the exact classification and cites the proof in An Exact Prime Classification for OEIS A308090 by Qichao Wang and Daoyu Dong. The classification gives $a(n)=1$ outside the case where $n+1$ is prime and at least 5. Since $n+1>1$ throughout the indexed domain, it implies the conjecture. The fixed TrureTuring declaration proves the full converse for all positive natural numbers.",
+    "revision": "78be1587373d4074578165cf23a9e5b60cac681c",
+    "sha256": "4f16ba8599c7753d4ff8ee06d067df00969b85ae8197f11e090600eb699cc601"
+  },
+  "source_digest": "4f16ba8599c7753d4ff8ee06d067df00969b85ae8197f11e090600eb699cc601",
+  "sources": {
+    "README.md": {
+      "sha256": "4f16ba8599c7753d4ff8ee06d067df00969b85ae8197f11e090600eb699cc601"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Factorial\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    Nat.gcd (Nat.gcd (2 ^ n + n.factorial) (3 ^ n + n.factorial)) (n + 1) = n + 1 →\n    (n + 1).Prime\n",
+    "state": "preparing",
+    "target_digest": "962a33c1dae1391d51804e6c50b58e9c9b805415b662e3120056c366c928433f"
+  },
+  "target_id": "proposition"
+}
